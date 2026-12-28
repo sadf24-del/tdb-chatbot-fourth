@@ -1,0 +1,409 @@
+#tdb-chat {
+    --maroon: #3d182a;
+    --deep: #230008;
+    --gold: #cc9a01;
+    --light: #f3d27a;
+    --cream: #fbf6ec;
+    font: 15px/1.5 Mulish, system-ui, sans-serif;
+    color: var(--maroon)
+}
+
+#tdb-chat * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font: inherit
+}
+
+#tdb-chat [hidden] {
+    display: none !important
+}
+
+#tdb-chat button {
+    cursor: pointer;
+    color: inherit
+}
+
+#tdb-chat :focus-visible {
+    outline: 0px solid var(--light);
+    outline-offset: 2px
+}
+
+#tdb-chat .fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9998;
+    width: 66px;
+    height: 78px;
+    background: var(--maroon);
+    border: 2px solid var(--gold);
+    border-radius: 50% 50% 14px 14px/45% 45% 14px 14px;
+    box-shadow: 0 0 0 5px #cc9a0133, 0 12px 30px #0006
+}
+
+#tdb-chat .fab img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    vertical-align: middle
+}
+
+#tdb-chat .panel {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    width: min(390px, calc(100vw - 24px));
+    height: min(640px, calc(100dvh - 36px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px #0008;
+    animation: tdb-rise .3s ease-out;
+    transition: width .2s, height .2s
+}
+
+#tdb-chat .panel.big {
+    width: min(560px, calc(100vw - 24px));
+    height: calc(100dvh - 36px)
+}
+
+#tdb-chat header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--deep);
+    color: #fff;
+    border-bottom: 1px solid #cc9a0166
+}
+
+#tdb-chat header img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain
+}
+
+#tdb-chat header strong {
+    flex: 1;
+    font-weight: 700;
+    font-size: .93em;
+    line-height: 1.3
+}
+
+#tdb-chat header button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff14;
+    font-size: 1.15em
+}
+
+#tdb-chat .body {
+    flex: 1;
+    overflow-y: auto
+}
+
+#tdb-chat h2 {
+    font: 600 2em/1.15 'Cormorant Garamond', Georgia, serif;
+    margin-bottom: 18px
+}
+
+#tdb-chat .subs {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px
+}
+
+#tdb-chat .subs button {
+    text-align: left;
+    padding: 10px 14px;
+    background: #fff;
+    border: 0;
+    border-left: 3px solid var(--gold);
+    border-radius: 6px 14px 14px 6px;
+    font-size: .9em
+}
+
+#tdb-chat .log {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px
+}
+
+#tdb-chat .log:empty {
+    display: none
+}
+
+#tdb-chat .log>div {
+    max-width: 84%;
+    padding: 11px 15px;
+    border-radius: 18px;
+    overflow-wrap: anywhere
+}
+
+#tdb-chat .me {
+    align-self: flex-end;
+    background: var(--maroon);
+    color: #fff;
+    border-bottom-right-radius: 4px
+}
+
+#tdb-chat .bot,
+#tdb-chat .typing {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid #cc9a0155;
+    border-bottom-left-radius: 4px
+}
+
+#tdb-chat .bot a {
+    display: block;
+    margin-top: 6px;
+    color: var(--maroon);
+    font-weight: 700;
+    text-decoration: underline
+}
+
+#tdb-chat .typing {
+    display: flex;
+    gap: 6px
+}
+
+#tdb-chat .typing i {
+    width: 9px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50% 50% 2px 2px;
+    animation: tdb-blink .6s infinite alternate
+}
+
+#tdb-chat .typing i:nth-child(2) {
+    animation-delay: .2s
+}
+
+#tdb-chat .typing i:nth-child(3) {
+    animation-delay: .4s
+}
+
+#tdb-chat form {
+    display: flex;
+    gap: 8px;
+    margin: 10px 12px 12px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid var(--gold);
+    border-radius: 40px
+}
+
+#tdb-chat input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    padding: 0 14px;
+    font-size: 16px;
+    color: inherit
+}
+
+#tdb-chat form button {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--light);
+    font-size: 1.3em
+}
+
+#tdb-chat form button:disabled {
+    opacity: .4;
+    cursor: default
+}
+
+@keyframes tdb-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px)
+    }
+}
+
+@keyframes tdb-glow {
+    from {
+        opacity: .2
+    }
+
+    to {
+        background: linear-gradient(#f3d27a00, #f3d27a66)
+    }
+}
+
+@keyframes tdb-blink {
+    to {
+        opacity: .25
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #tdb-chat * {
+        animation-duration: .01s !important;
+        animation-delay: 0s !important;
+        transition: none !important
+    }
+}
+
+/* Kitaab theme: an open manuscript */
+#tdb-chat {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px
+}
+
+/* launcher: bookmark ribbon */
+#tdb-chat .fab {
+    bottom: 0;
+    width: 54px;
+    height: 96px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--maroon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)
+}
+
+#tdb-chat .fab::before {
+    content: "۞";
+    color: var(--light);
+    font-size: 1.6em
+}
+
+#tdb-chat .fab:focus-visible {
+    background: var(--gold)
+}
+
+#tdb-chat .panel {
+    border: 0;
+    border-left: 18px solid var(--maroon);
+    border-radius: 6px 18px 18px 6px;
+    background: #fffcf4;
+    box-shadow: inset 0 0 0 1px var(--gold), 0 24px 70px #0008;
+    animation: tdb-open .5s ease-out;
+    transform-origin: left
+}
+
+#tdb-chat header {
+    background: none;
+    color: var(--maroon);
+    border-bottom: 3px double var(--gold)
+}
+
+#tdb-chat header button {
+    background: #3d182a10
+}
+
+#tdb-chat h2 {
+    padding: 24px 22px 16px;
+    text-align: left
+}
+
+#tdb-chat .home>p {
+    margin: 0 22px;
+    border-bottom: 1px solid var(--gold);
+    color: #8a6a00;
+    font-weight: 600
+}
+
+#tdb-chat .doors {
+    display: block;
+    padding: 0 22px;
+    counter-reset: ch
+}
+
+#tdb-chat .doors button {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px dotted var(--gold);
+    font-weight: 600;
+    font-size: 1.15em;
+    text-align: left
+}
+
+#tdb-chat .doors b {
+    color: var(--gold);
+    width: 22px
+}
+
+#tdb-chat .doors button::after {
+    counter-increment: ch;
+    content: counter(ch, upper-roman);
+    margin-left: auto;
+    color: #8a6a00
+}
+
+#tdb-chat .doors button:hover,
+#tdb-chat .doors [aria-pressed=true] {
+    padding-left: 8px;
+    background: #cc9a0118
+}
+
+#tdb-chat .subs {
+    padding: 12px 22px
+}
+
+#tdb-chat .subs button {
+    background: none;
+    font-style: italic;
+    border-radius: 0
+}
+
+#tdb-chat .log {
+    padding: 18px 24px
+}
+
+#tdb-chat .log>div {
+    max-width: 100%;
+    align-self: stretch;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0
+}
+
+#tdb-chat .log .me {
+    color: var(--maroon);
+    font-weight: 600;
+    font-size: 1.3em;
+    line-height: 1.3;
+    border-bottom: 1px solid #cc9a0166;
+    padding-bottom: 6px
+}
+
+#tdb-chat .log .typing {
+    display: flex
+}
+
+#tdb-chat form {
+    border-radius: 8px
+}
+
+#tdb-chat form button {
+    border-radius: 6px
+}
+
+@keyframes tdb-open {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-50deg)
+    }
+}
